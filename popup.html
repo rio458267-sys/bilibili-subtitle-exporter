@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>B站字幕提取</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h2>B站字幕提取器</h2>
+            <span class="badge">for NotebookLM</span>
+            <button id="settings-toggle" class="icon-btn" title="配置AI提取选项">⚙️</button>
+        </div>
+
+        <div id="settings-panel" class="settings-panel" style="display: none;">
+            <h4>AI 备用提取配置 (硅基流动/Groq等)</h4>
+            <div class="input-group">
+                <label>API 基础地址 (Base URL)</label>
+                <input type="text" id="api-url" placeholder="https://api.siliconflow.cn/v1/audio/transcriptions"
+                    value="https://api.siliconflow.cn/v1/audio/transcriptions">
+            </div>
+            <div class="input-group">
+                <label>API Key (Bearer)</label>
+                <input type="password" id="api-key" placeholder="sk-...">
+            </div>
+            <div class="input-group">
+                <label>语音识别模型名称</label>
+                <input type="text" id="api-model" placeholder="FunAudioLLM/SenseVoiceSmall"
+                    value="FunAudioLLM/SenseVoiceSmall">
+            </div>
+            <button id="save-settings" class="secondary-btn">保存设置</button>
+            <p class="settings-hint">如果视频没有原文字幕，将通过请求以上设置的API将视频内的音频进行强行语音转文字（STT）处理。</p>
+        </div>
+
+        <div class="input-section">
+            <label for="bvid">输入视频 BV 号或者视频完整链接</label>
+            <input type="text" id="bvid" placeholder="例如: BV1xx4y1v7... 或者直接粘贴网址" autocomplete="off">
+        </div>
+
+        <button id="extract-btn" class="primary-btn">
+            <span>提取/AI生成并下载</span>
+            <div class="loader" id="loader" style="display: none;"></div>
+        </button>
+
+        <div id="message" class="message"></div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
